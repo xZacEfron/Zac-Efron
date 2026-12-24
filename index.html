@@ -399,12 +399,14 @@
       align-items: center;
       justify-content: space-between;
       width: 100%;
+      gap: 6px;
     }
 
     .controls-group-center {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .custom-play-btn, .control-btn {
@@ -438,6 +440,33 @@
       font-family: monospace;
       letter-spacing: 0.5px;
       font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Corazón centrado entre 0:00 / 0:00 y la bocinita */
+    .mid-heart-link {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.2s ease, transform 0.2s ease, text-shadow 0.2s ease;
+    }
+
+    .mid-heart-link:hover {
+      color: #fde047;
+      transform: scale(1.18);
+    }
+
+    .mid-heart-link.is-yellow {
+      color: #facc15;
+      text-shadow: 0 0 10px rgba(250, 204, 21, 0.95);
+      transform: scale(1.25);
     }
 
     .options-group {
@@ -445,6 +474,7 @@
       align-items: center;
       gap: 10px;
       position: relative;
+      flex-shrink: 0;
     }
 
     .speaker-icon {
@@ -571,6 +601,17 @@
 
           <div class="time-display-custom" id="time-text">0:00 / 0:00</div>
 
+          <a
+            class="mid-heart-link"
+            id="mid-heart-btn"
+            href="https://xat.me/unluck"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Ir a unluck"
+            aria-label="Ir a unluck"
+            onclick="openUnluckProfile(event)"
+          >♥</a>
+
           <div class="options-group">
             <span class="speaker-icon" id="speaker-icon" onclick="toggleVolumePopup(event)">🔊</span>
             
@@ -616,6 +657,22 @@
       const appContainer = document.getElementById('app-container');
       appContainer.classList.remove('hidden-manual');
       document.body.classList.remove('ui-hidden');
+    }
+
+    function openUnluckProfile(event) {
+      const heart = document.getElementById('mid-heart-btn');
+      if (!heart) return;
+
+      event.preventDefault();
+      heart.classList.add('is-yellow');
+
+      const targetUrl = heart.getAttribute('href') || 'https://xat.me/unluck';
+      setTimeout(() => {
+        const win = window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        if (!win && window.top) {
+          window.top.location.href = targetUrl;
+        }
+      }, 180);
     }
 
     /* PLAYLIST */
